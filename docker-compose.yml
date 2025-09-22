@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+#  ms1:
+#    image: yana/ms1:latest
+#    container_name: ms1
+#    ports:
+#      - "8080:8080"
+#    environment:
+#      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/appdb
+#      - SPRING_DATASOURCE_USERNAME=appuser
+#      - SPRING_DATASOURCE_PASSWORD=apppass
+#      - SPRING_REDIS_HOST=redis
+#      - SPRING_RABBITMQ_HOST=rabbitmq
+#    depends_on:
+#      - postgres
+#      - redis
+#      - rabbitmq
+
+#  ms2:
+#    image: yana/ms2:latest
+#    container_name: ms2
+#    ports:
+#      - "8081:8081"
+#    environment:
+#      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/appdb
+#      - SPRING_DATASOURCE_USERNAME=appuser
+#      - SPRING_DATASOURCE_PASSWORD=apppass
+#      - SPRING_REDIS_HOST=redis
+#      - SPRING_RABBITMQ_HOST=rabbitmq
+#    depends_on:
+#      - postgres
+#      - redis
+#      - rabbitmq
+
+  postgres:
+    image: postgres:latest
+    container_name: postgres
+    environment:
+      POSTGRES_DB: kv-store
+      POSTGRES_USER: user1
+      POSTGRES_PASSWORD: 11111111
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:latest
+    container_name: redis
+    ports:
+      - "6379:6379"
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"     # AMQP
+      - "15672:15672"   # Management UI
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin
+
+volumes:
+  pgdata:
